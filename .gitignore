@@ -28,3 +28,12 @@ Desktop.ini
 
 # 编译输出目录
 Tmp/
+
+*.bcf
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.run.xml

@@ -14,15 +14,16 @@
 
 本仓库使用 [overleaf-git-sync](https://github.com/genggng/overleaf-git-sync) 的 `ol` 命令同步。GitHub 的 `origin` 和 Overleaf 是两个独立的目标；`git push origin main` 不会更新 Overleaf。
 
-首次使用时，先按上游说明安装 `ol`，在 Overleaf 中创建项目并取得 `/project/` 后面的项目 ID。然后在**本仓库根目录**执行：
+当前仓库已连接到 [UCAS中期报告](https://cn.overleaf.com/project/6afb1e1e068f1d55d4fa0752)。线上主文档是仓库根目录的 `Thesis.tex`；原本地模板保存在 `中国科学院大学学位论文LaTeX模板2022/`，不参与 Overleaf 同步。
+
+首次在新电脑使用时，先按上游说明安装 `ol`，并在**本仓库根目录**重新登录：
 
 ```bash
-pbpaste | ol auth login --host https://www.overleaf.com --cookie-stdin
-ol init --project-id <项目ID> --project-name 中期报告
+pbpaste | ol auth login --host https://cn.overleaf.com --cookie-stdin
 ol status
 ```
 
-先按上游说明从浏览器复制 Cookie header；上面的 `pbpaste` 是 macOS 剪贴板命令。不要把凭据提交到 Git。认证会保存在被 Git 忽略的 `.ol-sync/session.json`。如果使用 `https://cn.overleaf.com`，请将登录命令的 host 换成对应地址。若线上项目已有文件，`ol init` 会通过 Git 合并；请检查并解决可能出现的冲突。
+先按上游说明从浏览器复制 Cookie header；上面的 `pbpaste` 是 macOS 剪贴板命令。不要把凭据提交到 Git。认证和同步配置保存在被 Git 忽略的 `.ol-sync/`，所以新电脑首次使用时还需运行 `ol init --project-id 6afb1e1e068f1d55d4fa0752 --project-name UCAS中期报告`，并在配置的 `[ignore].patterns` 中排除原本地模板及资料文件。
 
 日常同步流程：
 
@@ -36,7 +37,7 @@ ol push
 ol verify
 ```
 
-本仓库的主文档位于 `中国科学院大学学位论文LaTeX模板2022/Thesis.tex`。在线上 Overleaf 项目中将它设为主文档，编译器设为 XeLaTeX。若 `ol push` 因中断要求恢复，先运行 `ol recover`。
+线上项目的主文档是根目录的 `Thesis.tex`。若 `ol push` 因中断要求恢复，先运行 `ol recover`。
 
 - 基于https://github.com/myzhibei/UCAS_Interim_Report
 和
