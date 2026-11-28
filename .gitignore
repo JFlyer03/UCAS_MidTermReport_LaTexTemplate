@@ -1,6 +1,5 @@
 # macOS
 .DS_Store
-.vscode
 .ol-sync/
 .env
 # Windows
