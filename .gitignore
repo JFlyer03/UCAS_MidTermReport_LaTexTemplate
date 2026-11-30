@@ -1,6 +1,7 @@
 # macOS
 .DS_Store
 .ol-sync/
+docs/
 .env
 # Windows
 Thumbs.db

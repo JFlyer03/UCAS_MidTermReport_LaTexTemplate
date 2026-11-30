@@ -44,6 +44,12 @@
 
 
 \usepackage{tabularx}
+\usepackage{booktabs}
+\definecolor{resultgain}{RGB}{34,139,34}
+\definecolor{resultdrop}{RGB}{255,0,0}
+\definecolor{resultbaseline}{gray}{.94}
+\definecolor{resulttrained}{RGB}{221,235,247}
+\newcommand{\resultdelta}[2]{\textcolor{#1}{\textbf{#2}}}
 \usepackage{array}
 \usepackage{algorithm}
 \usepackage{algorithmicx}
@@ -52,6 +58,11 @@
 \usepackage{bbm}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
+\numberwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\numberwithin{table}{section}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
 \usepackage{bigstrut}
 \usepackage{multirow}
 \usepackage{pdfpages}
@@ -106,11 +117,7 @@
 %-
 %-> Backmatter: bibliography, glossary, index
 %-
-\artxifstreq{\artxbib}{bibtex}{% enable bibtex
-    \bibliography{Biblio/ref}% bibliography
-}{%
-    \printbibliography% bibliography
-}
+\input{Tex/References}% 参考文献按报告原文编号排列
 \end{document}
 %---------------------------------------------------------------------------%
 
